@@ -1,227 +1,263 @@
 <script setup lang="ts">
-import { getBreakpoints } from '../../composables/useBreakpoints';
-const route = useRoute();
-const router = useRouter();
-
-const { lgAndSmaller } = getBreakpoints();
-
 interface Project {
   title: string;
+  summary: string;
+  context: string;
+  role: string;
+  period?: string;
+  stack: string[];
   description: string;
-  tech: string;
-  live: string;
-  code: string;
-  logo: string[];
-  logoNames: string[];
-  images: string[];
   details?: string[];
-  id: number;
+  live?: string;
+  code?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 const projects: Record<string, Project> = {
   hookto: {
     title: 'Hookto',
-    description: `Refonte complète du front-end d'une application critique de supervision de serveurs, chez Hookto (2025 - 2026).`,
+    summary: "Refonte complète du front-end d'une application critique de supervision de serveurs.",
+    context: 'Entreprise',
+    role: 'Développeur Nuxt / Ruby on Rails',
+    period: '2025 - 2026',
+    stack: ['Nuxt 3', 'TypeScript', 'Ruby on Rails'],
+    description:
+      "Hookto édite une application de supervision de serveurs utilisée au quotidien par ses équipes opérationnelles. J'ai participé à la refonte totale de son front-end, au sein d'une équipe de 5 développeurs.",
     details: [
-      'Nouveau front-end en Nuxt 3 / TypeScript : temps de chargement fortement réduits.',
-      'Adoption de la nouvelle interface par les équipes opérationnelles.',
+      'Nouveau front-end en Nuxt 3 et TypeScript, avec des temps de chargement fortement réduits.',
+      'Nouvelle interface adoptée par les équipes opérationnelles.',
       "Conception et implémentation d'endpoints RESTful en Ruby on Rails pour le transfert des données.",
-      'Travail en équipe de 5, méthodologie Agile (sprints Jira).',
+      'Méthodologie Agile, sprints suivis dans Jira.',
     ],
-    tech: 'Nuxt, TypeScript, Ruby on Rails',
-    logo: ['/img/tech/nuxt.svg', '/img/tech/typescript.svg', '/img/tech/rails.svg'],
-    logoNames: ['Nuxt', 'TypeScript', 'Ruby on Rails'],
-    live: '',
-    code: '',
-    images: [],
-    id: 0,
   },
   photographie: {
     title: 'Photographie',
-    description: `Conception et développement d'un site vitrine pour un photographe (projet client), de la maquette à la mise en ligne.`,
-    tech: 'Nuxt, Tailwind CSS, TypeScript',
-    logo: ['/img/tech/nuxt.svg', '/img/tech/tailwind.svg', '/img/tech/typescript.svg'],
-    logoNames: ['Nuxt', 'Tailwind CSS', 'TypeScript'],
+    summary: "Site vitrine pour un photographe d'architecture.",
+    context: 'Projet client',
+    role: 'Développement du site',
+    stack: ['Nuxt', 'TypeScript', 'Tailwind CSS'],
+    description:
+      "Un site sobre qui laisse toute la place aux images : une galerie organisée par catégories (Architecture, Voyage, Art), une page à propos et une page contact.",
     live: 'https://dylan-website-alpha.vercel.app/',
     code: 'https://github.com/RuddyMo/dylan-website',
-    images: ['/img/sitephoto.webp', '/img/sitephoto-mobile.webp'],
-    id: 1,
+    image: '/img/sitephoto.webp',
+    imageAlt: "Page galerie du site, avec une grille de photos d'architecture",
   },
   medical: {
-    title: 'Médicale',
-    description: `Application multiplateforme de gestion de patients, développée chez Dascience. Elle permet notamment de générer en direct un rapport PDF à partir des données du patient.`,
-    tech: 'Flutter, Isar, Riverpod',
-    logo: ['/img/tech/flutter.svg', '/img/tech/isar.svg', '/img/tech/riverpod.svg'],
-    logoNames: ['Flutter', 'Isar', 'Riverpod'],
-    live: '',
-    code: '',
-    images: ['/img/medical.webp', '/img/medical-mobile.webp'],
+    title: 'Médical',
+    summary: 'Application multiplateforme et portail web de gestion de patients et de dispositifs médicaux.',
+    context: 'Alternance chez Dascience',
+    role: 'Développeur Nuxt / Express / Flutter',
+    period: '2023 - 2025',
+    stack: ['Flutter', 'Riverpod', 'Isar', 'Nuxt', 'Express'],
+    description:
+      "Une application destinée aux techniciens pour gérer et maintenir les dispositifs des patients, complétée par un portail web qui centralise le parc d'équipements et les données patients. Travail en équipe de 3.",
     details: [
-      'Application Flutter pour la gestion et la maintenance des dispositifs patients par les techniciens.',
-      'Génération en direct de rapports PDF à partir des données patient.',
-      "Portail web en Nuxt / Express centralisant le parc d'équipements et l'administration des données patients.",
-      'Travail en équipe de 3.',
+      'Application Flutter multiplateforme pour la gestion et la maintenance des dispositifs.',
+      'Génération en direct de rapports PDF à partir des données du patient.',
+      "Portail web Nuxt / Express pour l'administration du parc et des données patients.",
     ],
-    id: 2,
+    image: '/img/medical.webp',
+    imageAlt: "L'application sur ordinateur et sur tablette, avec la liste des patients",
   },
   emmaPierre: {
     title: 'Emma Pierre',
-    description: `Site e-commerce pour une boutique de bijoux faits main, réalisé dans le cadre de mes études.`,
-    tech: 'HTML, Tailwind, Flowbite',
-    logo: ['/img/tech/html.svg', '/img/tech/tailwind.svg', '/img/tech/flowbite.svg'],
-    logoNames: ['HTML', 'Tailwind CSS', 'Flowbite'],
-    live: 'https://emmapierre.netlify.app/view/index.html/',
+    summary: 'Site e-commerce pour une boutique de bijoux faits main.',
+    context: "Projet d'études",
+    role: 'Développement du site',
+    stack: ['HTML', 'Tailwind CSS', 'Flowbite'],
+    description: "Un site e-commerce aux tons doux pour présenter et vendre des bijoux faits main, réalisé pendant mes études.",
+    live: 'https://emmapierre.netlify.app/view/index.html',
     code: 'https://github.com/RuddyMo/EmmaPierre',
-    images: ['/img/emmaPierre.webp', '/img/emmaPierre-mobile.webp'],
-    id: 3,
+    image: '/img/emmaPierre.webp',
+    imageAlt: "Page d'accueil de la boutique Bijoux sur un ordinateur portable",
   },
 };
-const name = route.params.id as string;
 
-const handleCalcNextProject = () => {
-  const currentProjectId = projects[name]?.id ?? 0;
+const order = Object.keys(projects);
+const route = useRoute();
+const slug = computed(() => (order.includes(route.params.id as string) ? (route.params.id as string) : order[0]));
+const project = computed(() => projects[slug.value]);
+const index = computed(() => order.indexOf(slug.value));
+const nextSlug = computed(() => order[(index.value + 1) % order.length]);
+const prevSlug = computed(() => order[(index.value - 1 + order.length) % order.length]);
 
-  const nextProjectId = (currentProjectId + 1) % Object.keys(projects).length === 0 ? 0 : currentProjectId + 1;
-
-  return Object.keys(projects)[nextProjectId];
-};
-
-const handleCalcPrevProject = () => {
-  const currentProjectId = projects[name]?.id ?? 0;
-  const totalProjects = Object.keys(projects).length;
-  
-  const prevProjectId = currentProjectId === 0 ? totalProjects - 1 : currentProjectId - 1;
-
-  return Object.keys(projects)[prevProjectId];
-};
+useHead(() => ({
+  title: `${project.value.title} · Ruddy Morel`,
+  meta: [{ name: 'description', content: project.value.summary }],
+}));
 </script>
 
 <template>
-  <div
-    class="relative sm:text-lg top-0 left-0 bg-base-100 [&>*]:text-base-content sm:h-screen flex flex-col gap-2 sm:gap-6 sm:p-24 w-full max-w-[1440px] overflow-y-auto"
-  >
-    <div class="relative under-line">
-      <div class="relative flex w-full justify-between py-2 sm:py-4">
-        <NuxtLink
-          tabindex="0"
-          class="under relative inline-block outline-none outline-custom cursor-pointer"
-          :to="{ name: 'projects-id', params: { id: handleCalcPrevProject() } }"
-          :replace="true"
-          >Retour</NuxtLink
-        >
-        <NuxtLink class="under hidden relative sm:inline-block outline-none outline-custom" :to="{ path: '/' }"
-          >Ruddy Morel</NuxtLink
-        >
-        <NuxtLink
-          class="under relative inline-block outline-none outline-custom"
-          :to="{ name: 'projects-id', params: { id: handleCalcNextProject() } }"
-          :replace="true"
-          >Suivant</NuxtLink
-        >
-      </div>
-    </div>
-    <div class="flex flex-col lg:flex-row justify-between gap-4 sm:gap-12">
-      <div
-        v-if="!projects[name]?.images?.length"
-        class="relative h-36 lg:w-1/2 sm:h-[50vh] flex items-center justify-center rounded-sm border border-base-content/40 bg-base-content/5"
-      >
-        <p class="italic opacity-80 text-center px-8">Projet confidentiel<br />Aucune capture ne peut être publiée</p>
-      </div>
-      <img
-        v-else
-        class="relative max-h-36 lg:w-1/2 sm:max-h-[50vh] object-cover"
-        :src="lgAndSmaller ? projects[name]?.images?.[1] : projects[name]?.images?.[0]"
-        :alt="`Aperçu du projet ${projects[name]?.title}`"
-      />
-      <div>
-        <div class="flex flex-col justify-between items-center">
-          <div class="flex flex-col gap-6 sm:gap-8">
-            <p class="flex flex-wrap max-w-prose">{{ projects[name]?.description }}</p>
-            <ul v-if="projects[name]?.details" class="max-w-prose list-disc pl-5 flex flex-col gap-2 text-base">
-              <li v-for="d in projects[name]?.details" :key="d">{{ d }}</li>
-            </ul>
-            <p class="flex flex-wrap max-w-prose italic">{{ projects[name]?.tech }}</p>
-            <div class="flex">
-              <img
-                v-for="(logo, i) in projects[name]?.logo"
-                :key="logo"
-                :src="logo"
-                :alt="projects[name]?.logoNames[i]"
-                :title="projects[name]?.logoNames[i]"
-                class="h-16 flex hover:scale-110 transition-all ease-in"
-              />
-            </div>
-            <div class="flex flex-row gap-4 pb-24 sm:pb-8">
-              <BaseBadgeSlim v-if="projects[name]?.code" :href="projects[name]?.code" target="_blank" rel="noopener"
-                >Code</BaseBadgeSlim
-              >
-              <BaseBadgeSlim v-if="projects[name]?.live" :href="projects[name]?.live" target="_blank" rel="noopener"
-                >Voir le site</BaseBadgeSlim
-              >
-              <p v-if="!projects[name]?.code && !projects[name]?.live" class="italic opacity-80">
-                Projet confidentiel : code et application non publics.
-              </p>
-            </div>
-          </div>
-          <h2
-            class="uppercase absolute text-[44px] sm:text-8xl lg:text-9xl sm:left-1/4 sm:absolute bottom-16 sm:right-64 flex justify-center"
+  <article :key="slug" class="case w-full max-w-[1440px] text-base-content pb-16">
+    <!-- Barre du haut -->
+    <header class="flex items-baseline justify-between gap-4 pt-8 pb-6 border-b border-base-content/40 text-sm sm:text-base">
+      <NuxtLink to="/" class="link-line outline-custom">Ruddy Morel</NuxtLink>
+      <p class="opacity-80">Projet {{ index + 1 }} sur {{ order.length }}</p>
+      <NuxtLink to="/#projets" class="link-line outline-custom">Tous les projets</NuxtLink>
+    </header>
+
+    <!-- Titre -->
+    <h1 class="case-title font-title -ml-[0.04em] mt-10 sm:mt-16" :aria-label="project.title">
+      <span class="block overflow-hidden"><span class="case-title-inner block">{{ project.title }}</span></span>
+    </h1>
+
+    <!-- Résumé + fiche -->
+    <div class="case-fade grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 mt-8 sm:mt-12">
+      <p class="lg:col-span-6 text-xl sm:text-2xl leading-snug max-w-[34ch]">{{ project.summary }}</p>
+
+      <div class="lg:col-span-5 lg:col-start-8">
+        <dl class="grid grid-cols-[7rem_1fr] gap-y-3 text-base">
+          <dt class="opacity-80">Contexte</dt>
+          <dd>{{ project.context }}</dd>
+          <template v-if="project.period">
+            <dt class="opacity-80">Période</dt>
+            <dd>{{ project.period }}</dd>
+          </template>
+          <dt class="opacity-80">Rôle</dt>
+          <dd>{{ project.role }}</dd>
+          <dt class="opacity-80">Stack</dt>
+          <dd>{{ project.stack.join(', ') }}</dd>
+        </dl>
+
+        <div v-if="project.live || project.code" class="flex flex-wrap gap-3 mt-8">
+          <a
+            v-if="project.live"
+            :href="project.live"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-solid outline-custom"
+            >Voir le site</a
           >
-            {{ projects[name]?.title }}
-          </h2>
+          <a v-if="project.code" :href="project.code" target="_blank" rel="noopener" class="btn outline-custom"
+            >Voir le code</a
+          >
         </div>
+        <p v-else class="mt-8 italic opacity-80">Projet confidentiel : ni le code ni l'application ne sont publics.</p>
       </div>
     </div>
-  </div>
+
+    <!-- Visuel -->
+    <figure class="case-fade mt-14 sm:mt-20 rounded-md bg-hover-content overflow-hidden" :class="project.image ? 'p-4 sm:p-10 lg:p-16' : ''">
+      <img
+        v-if="project.image"
+        :src="project.image"
+        :alt="project.imageAlt"
+        class="mx-auto w-auto max-w-full max-h-[70vh] object-contain rounded-sm"
+      />
+      <div v-else class="aspect-[4/3] sm:aspect-[16/7] flex flex-col items-center justify-center gap-4 px-8 text-center">
+        <p class="font-title text-5xl sm:text-8xl opacity-20 select-none" aria-hidden="true">{{ project.title }}</p>
+        <p class="italic opacity-80 max-w-[40ch]">
+          Application interne : aucune capture ne peut être publiée.
+        </p>
+      </div>
+    </figure>
+
+    <!-- Le projet -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mt-16 sm:mt-24">
+      <h2 class="lg:col-span-3 font-title text-3xl sm:text-4xl">Le projet</h2>
+      <div class="lg:col-span-7 lg:col-start-5 flex flex-col gap-8 text-lg leading-relaxed">
+        <p class="max-w-[62ch]">{{ project.description }}</p>
+        <ul v-if="project.details" class="flex flex-col border-t border-base-content/30">
+          <li v-for="d in project.details" :key="d" class="py-4 border-b border-base-content/30 max-w-[62ch]">
+            {{ d }}
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="mt-24 sm:mt-36 border-t border-base-content/40 pt-6" aria-label="Navigation entre projets">
+      <div class="flex justify-between text-sm sm:text-base opacity-80">
+        <NuxtLink :to="`/projects/${prevSlug}`" class="link-line outline-custom">Précédent : {{ projects[prevSlug].title }}</NuxtLink>
+        <span>Projet suivant</span>
+      </div>
+      <NuxtLink :to="`/projects/${nextSlug}`" class="next-link font-title block mt-4 outline-custom">
+        {{ projects[nextSlug].title }}
+      </NuxtLink>
+    </nav>
+  </article>
 </template>
 
 <style scoped>
-.under-line::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 1px;
-  bottom: 0px;
-  left: 0;
-  background-color: #F5F3E8;
-  transition: all 0.3s;
+.case-title {
+  font-size: clamp(3.5rem, 13vw, 13rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 
-.under::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 1px;
-  bottom: 0px;
-  left: 0;
-  background-color: #F5F3E8;
-  transform-origin: bottom right;
-  transition: transform 0.25s ease-out;
+.case-title-inner {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
 }
 
-.under:hover::before {
-  transform: scaleX(1);
-  transform-origin: bottom left;
-  transition: transform 0.25s ease-out;
+.case-fade {
+  animation: fade 0.8s ease-out 0.35s both;
 }
 
-.badge::before {
-  content: '';
-  position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 100%;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  background-color: #F5F3E8;
-  transform-origin: bottom right;
-  transition: transform 0.3s ease-out;
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
-.badge:hover::before {
-  transform: scaleX(1);
-  transform-origin: bottom left;
-  transition: transform 0.3s ease-out;
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-title-inner,
+  .case-fade {
+    animation: none;
+  }
+}
+
+.link-line {
+  background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 1px;
+  transition: background-size 0.3s ease-out;
+}
+.link-line:hover {
+  background-size: 100% 1px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid #f5f3e8;
+  border-radius: 999px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.btn:hover,
+.btn-solid {
+  background: #f5f3e8;
+  color: #58463f;
+}
+.btn-solid:hover {
+  background: transparent;
+  color: #f5f3e8;
+}
+
+.next-link {
+  font-size: clamp(3rem, 11vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition:
+    letter-spacing 0.5s ease,
+    opacity 0.3s;
+}
+.next-link:hover {
+  letter-spacing: 0.02em;
 }
 </style>

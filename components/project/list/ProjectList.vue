@@ -166,7 +166,7 @@ onMounted(() => {
         :is-show-image="showImage"
         @mouseenter="handleSwitchImage(['/img/medical.webp', '/img/medical-mobile.webp'])"
       >
-        Médicale
+        Médical
         <template #desc> Gestionnaire de patient avancé </template>
       </ProjectLink>
       <ProjectLink
