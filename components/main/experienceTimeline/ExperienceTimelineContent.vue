@@ -37,7 +37,8 @@
 			>
 				<img 
 					:src="getTechIcon(stackItem)" 
-					:alt="`${stackItem} icon`"
+					:alt="''"
+					aria-hidden="true"
 					class="w-4 h-4"
 				/>
 				{{ stackItem }}
@@ -76,7 +77,10 @@ const getTechIcon = (techName: string): string => {
 		'Slang': '/img/tech/slang.svg',
 		'Figma': '/img/tech/figma.svg',
 		'WordPress': '/img/tech/wordpress.svg',
-		'JQuery': '/img/tech/jquery.svg',
+		'jQuery': '/img/tech/jquery.svg',
+		'Ruby on Rails': '/img/tech/rails.svg',
+		'Express': '/img/tech/express.svg',
+		'Node.js': '/img/tech/nodejs.svg',
 		'Divi': '/img/tech/divi.svg'
 	};
 	

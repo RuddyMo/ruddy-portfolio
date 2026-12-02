@@ -3,11 +3,12 @@
     <div id="subOne" class="opacity-0">
       <BaseTitle class="leading-8">Développeur Front-end</BaseTitle>
       <MainDescription class="max-w-[36ch]">
-          Fort d'une passion profonde pour la technologie, je suis un créateur de sites web et d'applications qui se concentre sur 
-          l'élégance et la performance du front-end. Mon dévouement envers l'excellence, ma capacité
-          avérée à résoudre des problèmes complexes, et mon approche méticuleuse,
-          <em>orientée vers les détails</em>, me permettent de concevoir des interfaces utilisateur robustes et intuitives. Mon
-          objectif est d'offrir des expériences numériques exceptionnelles qui dépassent les attentes.
+        Je développe des interfaces web en <em>Nuxt et TypeScript</em> depuis 2022&nbsp;: trois ans d'alternance, puis
+        un an chez Hookto sur la refonte du front d'une application de supervision de serveurs.
+        <br /><br />
+        J'aime les interfaces soignées, le code typé et maintenable, et travailler main dans la main avec le design.
+        <br /><br />
+        Basé à Lyon, je recherche un poste <em>front-end Vue / Nuxt</em> à Lyon, Valence ou Montpellier.
       </MainDescription>
     </div>
   </section>

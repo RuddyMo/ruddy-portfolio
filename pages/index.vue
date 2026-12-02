@@ -7,33 +7,44 @@ import ExperienceTimeline from '~/components/main/experienceTimeline/ExperienceT
 
 const isProjectListHovered = ref(false);
 
-// Données d'expérience - tu peux les modifier ici
+// Données d'expérience
 const experience = [
   {
     id: 1,
-    date: "2024 - Présent",
-    company: "Dascience",
-    title: "Alternant Développeur Frontend",
-    description: "Développement d'une application web en lien avec l'application mutliplateforme.",
-    technologies: ["Nuxt", "Tailwind CSS", "TypeScript", "Git", "i18n"]
+    date: '2025 - 2026',
+    company: 'Hookto',
+    title: 'Développeur Front-end',
+    description: "Refonte du front-end d'une application de supervision de serveurs.",
+    technologies: ['Nuxt', 'TypeScript', 'Ruby on Rails', 'Git'],
   },
   {
-    id: 2,  
-    date: "2023 - 2024",
-    company: "Dascience",
-    title: "Alternant Développeur Fullstack Multi-plateforme",
-    description: "Développement d'un application multiplateforme pour de la gestion de patient.",
-    technologies: ["Dart", "Flutter", "Isar", "Riverpod", "Slang", "Figma", "Git"]
+    id: 2,
+    date: '2024 - 2025',
+    company: 'Dascience',
+    title: 'Alternant Développeur Front-end',
+    description: "Développement de l'application web associée à l'application multiplateforme de gestion de patients.",
+    technologies: ['Nuxt', 'TypeScript', 'Tailwind CSS', 'Express', 'i18n', 'Git'],
   },
   {
     id: 3,
-    date: "2022 - 2023",
-    company: "Groupe EOS",
-    title: "Alternant Développeur Web",
-    description: "Développement de sites vitrines et e-commerce. Maintenance et optimisation de sites existants.",
-    technologies: ["WordPress", "JQuery", "Divi", "Figma"]
-  }
+    date: '2023 - 2024',
+    company: 'Dascience',
+    title: 'Alternant Développeur Multiplateforme',
+    description:
+      "Développement d'une application multiplateforme de gestion de patients, avec génération de rapports PDF à partir des données patient.",
+    technologies: ['Dart', 'Flutter', 'Isar', 'Riverpod', 'Slang', 'Figma', 'Git'],
+  },
+  {
+    id: 4,
+    date: '2022 - 2023',
+    company: 'Groupe EOS',
+    title: 'Alternant Développeur Web',
+    description: 'Création de sites vitrines et e-commerce, maintenance et optimisation de sites existants.',
+    technologies: ['WordPress', 'jQuery', 'Divi', 'Figma'],
+  },
 ];
+
+const currentYear = new Date().getFullYear();
 
 useStartAnimation();
 </script>
@@ -63,7 +74,7 @@ useStartAnimation();
         <MainTechnologies />
         <section class="col-span-12 py-20 px-6">
           <div class="max-w-5xl mx-auto">
-            <BaseTitle class='relative project-title text-center pb-34 opacity-0 z-10 transition text-5xl'>Experience</BaseTitle>
+            <BaseTitle class='relative project-title text-center pb-34 opacity-0 z-10 transition text-5xl'>Expérience</BaseTitle>
             <div class="max-w-4xl mx-auto">
               <ExperienceTimeline id="experience"
                 class="border-gray-200 dark:border-gray-700 pt-8"
@@ -78,7 +89,7 @@ useStartAnimation();
     </div>
     <footer class="relative flex flex-col justify-center items-center text-center z-10 h-screen">
       <FooterContact />
-      <FooterAuthor id="contact">Portfolio de Ruddy Morel © 2024</FooterAuthor>
+      <FooterAuthor id="contact">Portfolio de Ruddy Morel © {{ currentYear }}</FooterAuthor>
     </footer>
   </div>
 </template>

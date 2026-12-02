@@ -40,7 +40,7 @@ function handleShowMobile(e: ScrollTrigger) {
 function handleHideMobile(e: ScrollTrigger) {
   e.trigger?.removeAttribute('mouse');
 
-  if (e.trigger?.id !== 'countries') return;
+  if (e.trigger?.id !== 'emmaPierre') return;
   handleHideImage();
 }
 
@@ -127,7 +127,7 @@ onMounted(() => {
     <BaseTitle
       :class="{ '!opacity-0': showImage }"
       class="relative project-title text-center pb-28 opacity-0 z-10 transition"
-      ><span class="anchor absolute -top-32"></span>Selected projects</BaseTitle
+      ><span id="projets" class="anchor absolute -top-32"></span>Projets</BaseTitle
     >
     <div
       id="projects"
@@ -166,9 +166,11 @@ onMounted(() => {
       </ProjectLink>
     </div>
     <img
+      v-show="srcImage"
       ref="image"
       :src="srcImage"
-      alt="Project presentation"
+      alt=""
+      aria-hidden="true"
       class="image right-0 top-1/2 lg:right-auto lg:top-auto absolute w-64 sm:w-[448px] object-cover rounded-xl opacity-0 pointer-events-none select-none z-10"
     />
   </section>

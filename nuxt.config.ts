@@ -9,17 +9,25 @@ export default defineNuxtConfig({
     keepalive: true,
     head: {
       htmlAttrs: {
-        lang: 'en',
+        lang: 'fr',
       },
-      title: 'Ruddy Morel Web Full-Stack Developer',
+      title: 'Ruddy Morel · Développeur Front-end Vue.js / Nuxt',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            "Développeur Front-end ouvert d'esprit et soucieux des détails, compétent en Javascript, Vue, HTML, CSS, Tailwind, et bien d'autres technologies.",
+            "Ruddy Morel, développeur front-end Vue.js / Nuxt basé à Lyon. Nuxt, TypeScript, Tailwind CSS. Portfolio, expériences et projets.",
         },
+        { property: 'og:title', content: 'Ruddy Morel · Développeur Front-end Vue.js / Nuxt' },
+        {
+          property: 'og:description',
+          content: 'Développeur front-end Vue.js / Nuxt basé à Lyon. Expériences, projets et contact.',
+        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:url', content: 'https://www.ruddymorel.fr/' },
+        { property: 'og:locale', content: 'fr_FR' },
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },

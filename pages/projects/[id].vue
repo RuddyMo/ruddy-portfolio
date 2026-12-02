@@ -12,6 +12,7 @@ interface Project {
   live: string;
   code: string;
   logo: string[];
+  logoNames: string[];
   images: string[];
   id: number;
 }
@@ -19,9 +20,10 @@ interface Project {
 const projects: Record<string, Project> = {
   photographie: {
     title: 'Photographie',
-    description: `Réalisation d'un site Web pour un client. Le site est un site vitrine pour photographe`,
+    description: `Conception et développement d'un site vitrine pour un photographe (projet client), de la maquette à la mise en ligne.`,
     tech: 'Nuxt, Tailwind CSS, TypeScript',
     logo: ['/img/tech/nuxt.svg', '/img/tech/tailwind.svg', '/img/tech/typescript.svg'],
+    logoNames: ['Nuxt', 'Tailwind CSS', 'TypeScript'],
     live: 'https://dylan-website-alpha.vercel.app/',
     code: 'https://github.com/RuddyMo/dylan-website',
     images: ['/img/sitephoto.webp', '/img/sitephoto-mobile.webp'],
@@ -29,19 +31,21 @@ const projects: Record<string, Project> = {
   },
   medical: {
     title: 'Médicale',
-    description: `Réalisation d'une application multiplateforme confidentiel pour la gestion des patients. Possibilité de créer un rapport PDF en direct avec les données du patient.`,
+    description: `Application multiplateforme de gestion de patients, développée chez Dascience. Elle permet notamment de générer en direct un rapport PDF à partir des données du patient.`,
     tech: 'Flutter, Isar, Riverpod',
     logo: ['/img/tech/flutter.svg', '/img/tech/isar.svg', '/img/tech/riverpod.svg'],
+    logoNames: ['Flutter', 'Isar', 'Riverpod'],
     live: '',
     code: '',
     images: ['/img/medical.webp', '/img/medical-mobile.webp'],
     id: 1,
   },
   emmaPierre: {
-    title: 'EmmaPierre',
-    description: `Réalisation d'un site Web pour un client. Le site est un site e-commerce pour une boutique de bijoux fait main. Fait dans le cadre de mes études`,
+    title: 'Emma Pierre',
+    description: `Site e-commerce pour une boutique de bijoux faits main, réalisé dans le cadre de mes études.`,
     tech: 'HTML, Tailwind, Flowbite',
     logo: ['/img/tech/html.svg', '/img/tech/tailwind.svg', '/img/tech/flowbite.svg'],
+    logoNames: ['HTML', 'Tailwind CSS', 'Flowbite'],
     live: 'https://emmapierre.netlify.app/view/index.html/',
     code: 'https://github.com/RuddyMo/EmmaPierre',
     images: ['/img/emmaPierre.webp', '/img/emmaPierre-mobile.webp'],
@@ -96,7 +100,7 @@ const handleCalcPrevProject = () => {
       <img
         class="relative max-h-36 lg:w-1/2 sm:max-h-[50vh] object-cover"
         :src="lgAndSmaller ? projects[name]?.images?.[1] : projects[name]?.images?.[0]"
-        alt="Project presentation "
+        :alt="`Aperçu du projet ${projects[name]?.title}`"
       />
       <div>
         <div class="flex flex-col justify-between items-center">
@@ -105,24 +109,24 @@ const handleCalcPrevProject = () => {
             <p class="flex flex-wrap max-w-prose italic">{{ projects[name]?.tech }}</p>
             <div class="flex">
               <img
-                :src="projects[name]?.logo[0]"
-                alt="Logo du projet"
-                class="h-16 flex hover:scale-110 transition-all ease-in"
-              />
-              <img
-                :src="projects[name]?.logo[1]"
-                alt="Logo du projet"
-                class="h-16 flex hover:scale-110 transition-all ease-in"
-              />
-              <img
-                :src="projects[name]?.logo[2]"
-                alt="Logo du projet"
+                v-for="(logo, i) in projects[name]?.logo"
+                :key="logo"
+                :src="logo"
+                :alt="projects[name]?.logoNames[i]"
+                :title="projects[name]?.logoNames[i]"
                 class="h-16 flex hover:scale-110 transition-all ease-in"
               />
             </div>
             <div class="flex flex-row gap-4 pb-8">
-              <BaseBadgeSlim :href="projects[name]?.code"> Code</BaseBadgeSlim>
-              <BaseBadgeSlim :href="projects[name]?.live">Live</BaseBadgeSlim>
+              <BaseBadgeSlim v-if="projects[name]?.code" :href="projects[name]?.code" target="_blank" rel="noopener"
+                >Code</BaseBadgeSlim
+              >
+              <BaseBadgeSlim v-if="projects[name]?.live" :href="projects[name]?.live" target="_blank" rel="noopener"
+                >Voir le site</BaseBadgeSlim
+              >
+              <p v-if="!projects[name]?.code && !projects[name]?.live" class="italic opacity-80">
+                Projet confidentiel : code et application non publics.
+              </p>
             </div>
           </div>
           <h2
