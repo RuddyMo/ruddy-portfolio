@@ -14,10 +14,28 @@ interface Project {
   logo: string[];
   logoNames: string[];
   images: string[];
+  details?: string[];
   id: number;
 }
 
 const projects: Record<string, Project> = {
+  hookto: {
+    title: 'Hookto',
+    description: `Refonte complète du front-end d'une application critique de supervision de serveurs, chez Hookto (2025 - 2026).`,
+    details: [
+      'Nouveau front-end en Nuxt 3 / TypeScript : temps de chargement fortement réduits.',
+      'Adoption de la nouvelle interface par les équipes opérationnelles.',
+      "Conception et implémentation d'endpoints RESTful en Ruby on Rails pour le transfert des données.",
+      'Travail en équipe de 5, méthodologie Agile (sprints Jira).',
+    ],
+    tech: 'Nuxt, TypeScript, Ruby on Rails',
+    logo: ['/img/tech/nuxt.svg', '/img/tech/typescript.svg', '/img/tech/rails.svg'],
+    logoNames: ['Nuxt', 'TypeScript', 'Ruby on Rails'],
+    live: '',
+    code: '',
+    images: [],
+    id: 0,
+  },
   photographie: {
     title: 'Photographie',
     description: `Conception et développement d'un site vitrine pour un photographe (projet client), de la maquette à la mise en ligne.`,
@@ -27,7 +45,7 @@ const projects: Record<string, Project> = {
     live: 'https://dylan-website-alpha.vercel.app/',
     code: 'https://github.com/RuddyMo/dylan-website',
     images: ['/img/sitephoto.webp', '/img/sitephoto-mobile.webp'],
-    id: 0,
+    id: 1,
   },
   medical: {
     title: 'Médicale',
@@ -38,7 +56,13 @@ const projects: Record<string, Project> = {
     live: '',
     code: '',
     images: ['/img/medical.webp', '/img/medical-mobile.webp'],
-    id: 1,
+    details: [
+      'Application Flutter pour la gestion et la maintenance des dispositifs patients par les techniciens.',
+      'Génération en direct de rapports PDF à partir des données patient.',
+      "Portail web en Nuxt / Express centralisant le parc d'équipements et l'administration des données patients.",
+      'Travail en équipe de 3.',
+    ],
+    id: 2,
   },
   emmaPierre: {
     title: 'Emma Pierre',
@@ -49,7 +73,7 @@ const projects: Record<string, Project> = {
     live: 'https://emmapierre.netlify.app/view/index.html/',
     code: 'https://github.com/RuddyMo/EmmaPierre',
     images: ['/img/emmaPierre.webp', '/img/emmaPierre-mobile.webp'],
-    id: 2,
+    id: 3,
   },
 };
 const name = route.params.id as string;
@@ -97,7 +121,14 @@ const handleCalcPrevProject = () => {
       </div>
     </div>
     <div class="flex flex-col lg:flex-row justify-between gap-4 sm:gap-12">
+      <div
+        v-if="!projects[name]?.images?.length"
+        class="relative h-36 lg:w-1/2 sm:h-[50vh] flex items-center justify-center rounded-sm border border-base-content/40 bg-base-content/5"
+      >
+        <p class="italic opacity-80 text-center px-8">Projet confidentiel<br />Aucune capture ne peut être publiée</p>
+      </div>
       <img
+        v-else
         class="relative max-h-36 lg:w-1/2 sm:max-h-[50vh] object-cover"
         :src="lgAndSmaller ? projects[name]?.images?.[1] : projects[name]?.images?.[0]"
         :alt="`Aperçu du projet ${projects[name]?.title}`"
@@ -106,6 +137,9 @@ const handleCalcPrevProject = () => {
         <div class="flex flex-col justify-between items-center">
           <div class="flex flex-col gap-6 sm:gap-8">
             <p class="flex flex-wrap max-w-prose">{{ projects[name]?.description }}</p>
+            <ul v-if="projects[name]?.details" class="max-w-prose list-disc pl-5 flex flex-col gap-2 text-base">
+              <li v-for="d in projects[name]?.details" :key="d">{{ d }}</li>
+            </ul>
             <p class="flex flex-wrap max-w-prose italic">{{ projects[name]?.tech }}</p>
             <div class="flex">
               <img
@@ -117,7 +151,7 @@ const handleCalcPrevProject = () => {
                 class="h-16 flex hover:scale-110 transition-all ease-in"
               />
             </div>
-            <div class="flex flex-row gap-4 pb-8">
+            <div class="flex flex-row gap-4 pb-24 sm:pb-8">
               <BaseBadgeSlim v-if="projects[name]?.code" :href="projects[name]?.code" target="_blank" rel="noopener"
                 >Code</BaseBadgeSlim
               >

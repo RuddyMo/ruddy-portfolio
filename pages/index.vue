@@ -13,34 +13,27 @@ const experience = [
     id: 1,
     date: '2025 - 2026',
     company: 'Hookto',
-    title: 'Développeur Front-end',
-    description: "Refonte du front-end d'une application de supervision de serveurs.",
+    title: 'Développeur Nuxt / Ruby on Rails',
+    description:
+      "Refonte complète du front-end d'une application critique de supervision de serveurs : temps de chargement fortement réduits et adoption par les équipes opérationnelles. Conception d'endpoints REST en Ruby on Rails. Équipe de 5, méthodologie Agile.",
     technologies: ['Nuxt', 'TypeScript', 'Ruby on Rails', 'Git'],
   },
   {
     id: 2,
-    date: '2024 - 2025',
+    date: '2023 - 2025',
     company: 'Dascience',
-    title: 'Alternant Développeur Front-end',
-    description: "Développement de l'application web associée à l'application multiplateforme de gestion de patients.",
-    technologies: ['Nuxt', 'TypeScript', 'Tailwind CSS', 'Express', 'i18n', 'Git'],
+    title: 'Alternant Développeur Nuxt / Express / Flutter',
+    description:
+      "Conception d'une application médicale multiplateforme pour la gestion et la maintenance des dispositifs patients par les techniciens, puis développement full-stack d'un portail web centralisant le parc d'équipements et les données patients. Équipe de 3.",
+    technologies: ['Nuxt', 'TypeScript', 'Express', 'Flutter', 'Dart', 'Riverpod', 'i18n'],
   },
   {
     id: 3,
-    date: '2023 - 2024',
-    company: 'Dascience',
-    title: 'Alternant Développeur Multiplateforme',
-    description:
-      "Développement d'une application multiplateforme de gestion de patients, avec génération de rapports PDF à partir des données patient.",
-    technologies: ['Dart', 'Flutter', 'Isar', 'Riverpod', 'Slang', 'Figma', 'Git'],
-  },
-  {
-    id: 4,
     date: '2022 - 2023',
     company: 'Groupe EOS',
-    title: 'Alternant Développeur Web',
-    description: 'Création de sites vitrines et e-commerce, maintenance et optimisation de sites existants.',
-    technologies: ['WordPress', 'jQuery', 'Divi', 'Figma'],
+    title: 'Alternant Développeur WordPress',
+    description: 'Création de sites vitrines et de plateformes e-commerce personnalisées.',
+    technologies: ['WordPress', 'Divi', 'jQuery', 'Figma'],
   },
 ];
 

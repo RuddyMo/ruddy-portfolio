@@ -21,7 +21,12 @@ function handleShowMobile(e: ScrollTrigger) {
   const projectName = e?.trigger?.id;
   e.trigger?.setAttribute('mouse', '1');
 
-  handleSwitchImage([`/img/${projectName}.webp`, `/img/${projectName}-mobile.webp`]);
+  if (projectName === 'hookto') {
+    srcImage.value = undefined;
+    return;
+  }
+  const file = projectName === 'photographie' ? 'sitephoto' : projectName;
+  handleSwitchImage([`/img/${file}.webp`, `/img/${file}-mobile.webp`]);
   showImage.value = true;
 
   gsap.timeline().to('.image', {
@@ -47,7 +52,7 @@ function handleHideMobile(e: ScrollTrigger) {
 function handleHideLeaveBackMobile(e: ScrollTrigger) {
   e.trigger?.removeAttribute('mouse');
 
-  if (e.trigger?.id !== 'medical') return;
+  if (e.trigger?.id !== 'hookto') return;
   handleHideImage();
 }
 
@@ -137,6 +142,15 @@ onMounted(() => {
       @mousemove="handleMoveImage"
       @click="handleHideImage"
     >
+      <ProjectLink
+        id="hookto"
+        :to="{ path: 'projects/hookto' }"
+        :is-show-image="showImage"
+        @mouseenter="srcImage = undefined"
+      >
+        Hookto
+        <template #desc> Refonte d'une app de supervision </template>
+      </ProjectLink>
       <ProjectLink
         id="photographie"
         :to="{ path: 'projects/photographie' }"
