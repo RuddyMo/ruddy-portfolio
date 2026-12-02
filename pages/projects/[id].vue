@@ -91,19 +91,16 @@ useHead(() => ({
 
 <template>
   <article :key="slug" class="case w-full max-w-[1440px] text-base-content pb-16">
-    <!-- Barre du haut -->
     <header class="flex items-baseline justify-between gap-4 pt-8 pb-6 border-b border-base-content/40 text-sm sm:text-base">
       <NuxtLink to="/" class="link-line outline-custom">Ruddy Morel</NuxtLink>
       <p class="opacity-80">Projet {{ index + 1 }} sur {{ order.length }}</p>
       <NuxtLink to="/#projets" class="link-line outline-custom">Tous les projets</NuxtLink>
     </header>
 
-    <!-- Titre -->
     <h1 class="case-title font-title -ml-[0.04em] mt-10 sm:mt-16" :aria-label="project.title">
       <span class="block overflow-hidden"><span class="case-title-inner block">{{ project.title }}</span></span>
     </h1>
 
-    <!-- Résumé + fiche -->
     <div class="case-fade grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 mt-8 sm:mt-12">
       <p class="lg:col-span-6 text-xl sm:text-2xl leading-snug max-w-[34ch]">{{ project.summary }}</p>
 
@@ -138,7 +135,6 @@ useHead(() => ({
       </div>
     </div>
 
-    <!-- Visuel -->
     <figure class="case-fade mt-14 sm:mt-20 rounded-md bg-hover-content overflow-hidden" :class="project.image ? 'p-4 sm:p-10 lg:p-16' : ''">
       <img
         v-if="project.image"
@@ -154,7 +150,6 @@ useHead(() => ({
       </div>
     </figure>
 
-    <!-- Le projet -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mt-16 sm:mt-24">
       <h2 class="lg:col-span-3 font-title text-3xl sm:text-4xl">Le projet</h2>
       <div class="lg:col-span-7 lg:col-start-5 flex flex-col gap-8 text-lg leading-relaxed">
@@ -167,7 +162,6 @@ useHead(() => ({
       </div>
     </section>
 
-    <!-- Navigation -->
     <nav class="mt-24 sm:mt-36 border-t border-base-content/40 pt-6" aria-label="Navigation entre projets">
       <div class="flex justify-between text-sm sm:text-base opacity-80">
         <NuxtLink :to="`/projects/${prevSlug}`" class="link-line outline-custom">Précédent : {{ projects[prevSlug].title }}</NuxtLink>
